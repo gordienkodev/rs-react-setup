@@ -1,20 +1,65 @@
-/**
- * Placeholder starting point.
- *
- * This is a coaching starter, not a finished app. Do NOT ask the AI to fill in
- * the whole Weather Dashboard here — read TASK.md, plan the approach with your
- * assistant, and build it in small, understood steps. Replace this component as
- * you go, and record each decision in CHANGELOG.md.
- */
+import { SearchForm } from './components/SearchForm/SearchForm';
+import { WeatherResults } from './components/WeatherResults/WeatherResults';
+import { useState } from 'react';
+
+// GET https://wttr.in/London?format=j1
+
+const mockResults = {
+  current_condition: [
+    {
+      temp_C: '12',
+      temp_F: '53',
+    },
+  ],
+  nearest_area: [
+    {
+      areaName: [
+        {
+          value: "Shepherd's Bush",
+        },
+      ],
+      country: [
+        {
+          value: 'United Kingdom',
+        },
+      ],
+    },
+  ],
+};
+
+type Units = 'metric' | 'imperial';
+
+type SearchParams = {
+  city: string;
+  units: Units;
+};
+
 export function App() {
+  const [searchParams, setSearchParams] = useState<SearchParams | null>(null);
+
+  const handleSearch = (city: string, units: Units) => {
+    setSearchParams({ city, units });
+  };
+
   return (
     <main>
-      <h1>Weather Dashboard — start here</h1>
-      <p>
-        Open <code>TASK.md</code> for the requirements, then work through them with your AI
-        assistant as a coach (see <code>CLAUDE.md</code>). Log every decision in{' '}
-        <code>CHANGELOG.md</code>.
-      </p>
+      <h1>Weather Dashboard</h1>
+
+      <SearchForm onSearch={handleSearch} />
+
+      {searchParams && (
+        <WeatherResults
+          city={mockResults.nearest_area[0].areaName[0].value}
+          units={searchParams.units}
+          current_condition={mockResults.current_condition}
+        />
+
+        // <WeatherResults
+        //   city={searchParams.city}
+        //   units={searchParams.units}
+        //   current_condition={mockResults.current_condition}
+        // />
+      )}
     </main>
   );
 }
