@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { fetchWeather } from './api/weather';
 import { useLocalStorage } from './hooks/useLocalStorage';
 import { SavedLocationItem } from './components/SavedLocationItem/SavedLocationItem';
+import { ErrorButton } from './components/ErrorButton/ErrorButton';
 
 type Units = 'metric' | 'imperial';
 
@@ -161,6 +162,7 @@ export function App() {
           />
         ))}
       </ul>
+      <ErrorButton />
     </main>
   );
 }
