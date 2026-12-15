@@ -2,6 +2,7 @@ import { SearchForm } from './components/SearchForm/SearchForm';
 import { WeatherResults } from './components/WeatherResults/WeatherResults';
 import { useState } from 'react';
 import { fetchWeather } from './api/weather';
+import { useLocalStorage } from './hooks/useLocalStorage';
 
 type Units = 'metric' | 'imperial';
 
@@ -24,7 +25,7 @@ type WeatherData = {
   }[];
 };
 
-type SavedLocation = {
+export type SavedLocation = {
   id: string;
   name: string;
   latitude: number;
@@ -44,7 +45,7 @@ export function App() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [data, setData] = useState<(WeatherData & { fetchedAt: number }) | null>(null);
-  const [savedLocations, setSavedLocations] = useState<SavedLocation[]>([]);
+  const [savedLocations, setSavedLocations] = useLocalStorage('savedLocations');
 
   const handleSearch = (city: string, units: Units) => {
     if (loading || !city.trim()) return;
