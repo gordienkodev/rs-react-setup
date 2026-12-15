@@ -1,8 +1,9 @@
 import { SearchForm } from './components/SearchForm/SearchForm';
 import { WeatherResults } from './components/WeatherResults/WeatherResults';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { fetchWeather } from './api/weather';
 import { useLocalStorage } from './hooks/useLocalStorage';
+import { SavedLocationItem } from './components/SavedLocationItem/SavedLocationItem';
 
 type Units = 'metric' | 'imperial';
 
@@ -13,7 +14,7 @@ type SearchParams = {
   units: Units;
 };
 
-type WeatherData = {
+export type WeatherData = {
   current_condition: {
     temp_C: string;
     temp_F: string;
@@ -42,21 +43,24 @@ export type SavedLocation = {
 
 export function App() {
   const [searchParams, setSearchParams] = useState<SearchParams | null>(null);
+
   const [loading, setLoading] = useState(false);
+
   const [error, setError] = useState<string | null>(null);
+
   const [data, setData] = useState<(WeatherData & { fetchedAt: number }) | null>(null);
+
   const [savedLocations, setSavedLocations] = useLocalStorage('savedLocations');
 
-  const handleSearch = (city: string, units: Units) => {
-    if (loading || !city.trim()) return;
+  useEffect(() => {
+    if (!searchParams) return;
 
-    setLoading(true);
-    setError(null);
-    setData(null);
-    setSearchParams({ city: city.trim(), units });
+    const controller = new AbortController();
 
-    fetchWeather(city.trim())
+    fetchWeather(searchParams.city, controller.signal)
       .then((result: WeatherData) => {
+        if (controller.signal.aborted) return;
+
         if (!result.current_condition?.[0]) {
           throw new Error('Weather data not found');
         }
@@ -67,11 +71,28 @@ export function App() {
         });
       })
       .catch((err: unknown) => {
+        if (controller.signal.aborted) return;
+
         setError(err instanceof Error ? err.message : 'Something went wrong');
       })
       .finally(() => {
-        setLoading(false);
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
       });
+
+    return () => {
+      controller.abort();
+    };
+  }, [searchParams]);
+
+  const handleSearch = (city: string, units: Units) => {
+    if (loading || !city.trim()) return;
+
+    setLoading(true);
+    setError(null);
+    setData(null);
+    setSearchParams({ city: city.trim(), units });
   };
 
   const handleSaveLocation = () => {
@@ -107,62 +128,6 @@ export function App() {
     });
   };
 
-  const handleRemoveLocation = (id: string) => {
-    setSavedLocations((prevLocations) => prevLocations.filter((location) => location.id !== id));
-  };
-
-  const handleRefreshLocation = (location: SavedLocation) => {
-    if (location.status === 'loading') return;
-
-    setSavedLocations((prevLocations) =>
-      prevLocations.map((item) =>
-        item.id === location.id ? { ...item, status: 'loading', error: undefined } : item,
-      ),
-    );
-
-    fetchWeather(location.name)
-      .then((result: WeatherData) => {
-        const currentWeather = result.current_condition?.[0];
-
-        if (!currentWeather) {
-          throw new Error('Weather data not found');
-        }
-
-        const weather = {
-          tempC: Number(currentWeather.temp_C),
-          code: Number(currentWeather.weatherCode),
-          fetchedAt: Date.now(),
-        };
-
-        setSavedLocations((prevLocations) =>
-          prevLocations.map((item) =>
-            item.id === location.id
-              ? {
-                  ...item,
-                  weather,
-                  status: 'success',
-                }
-              : item,
-          ),
-        );
-      })
-      .catch((err: unknown) => {
-        const errorMessage = err instanceof Error ? err.message : 'Something went wrong';
-
-        setSavedLocations((prevLocations) =>
-          prevLocations.map((item) =>
-            item.id === location.id
-              ? {
-                  ...item,
-                  status: 'error',
-                  error: errorMessage,
-                }
-              : item,
-          ),
-        );
-      });
-  };
-
   return (
     <main>
       <h1>Weather Dashboard</h1>
@@ -170,6 +135,7 @@ export function App() {
       <SearchForm onSearch={handleSearch} />
 
       {loading && <div>Loading...</div>}
+
       {error && <div>Error: {error}</div>}
 
       {searchParams && data && !loading && !error && (
@@ -188,22 +154,11 @@ export function App() {
 
       <ul>
         {savedLocations.map((location) => (
-          <li key={location.id}>
-            {location.name}:{' '}
-            {location.weather &&
-              (location.units === 'metric'
-                ? `${location.weather.tempC}°C`
-                : `${Math.round(location.weather.tempC * 1.8 + 32)}°F`)}
-            {location.status === 'loading' && <span> Loading...</span>}
-            {location.status === 'error' && <span> Error: {location.error}</span>}
-            <button
-              onClick={() => handleRefreshLocation(location)}
-              disabled={location.status === 'loading'}
-            >
-              Refresh
-            </button>
-            <button onClick={() => handleRemoveLocation(location.id)}>Remove</button>
-          </li>
+          <SavedLocationItem
+            key={location.id}
+            location={location}
+            setSavedLocations={setSavedLocations}
+          />
         ))}
       </ul>
     </main>
