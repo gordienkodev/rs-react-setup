@@ -20,7 +20,7 @@ describe('fetchWeather', () => {
       'fetch',
       vi.fn().mockResolvedValue({
         ok: true,
-        json: async () => mockData,
+        json: () => Promise.resolve(mockData),
       }),
     );
 

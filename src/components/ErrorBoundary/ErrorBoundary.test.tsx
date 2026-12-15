@@ -24,7 +24,7 @@ describe('ErrorBoundary', () => {
         </ErrorBoundary>,
       );
 
-      fireEvent.click(screen.getByRole('button', { name: /trigger error/i }));
+      fireEvent.click(screen.getByRole('button', { name: /trigger error/iu }));
 
       expect(screen.getByText('Something went wrong.')).toBeInTheDocument();
 
