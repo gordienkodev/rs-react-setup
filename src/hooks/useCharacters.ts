@@ -4,7 +4,7 @@ import { fetchCharacters } from '../api/characters';
 
 export function useCharacters(page: number, search: string) {
   const [data, setData] = useState<CharactersResponse | null>(null);
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {

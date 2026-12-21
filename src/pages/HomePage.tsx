@@ -1,8 +1,10 @@
-import { useSearchParams } from 'react-router';
+import { Outlet, useSearchParams } from 'react-router';
 import { useCharacters } from '../hooks/useCharacters';
 import { CharacterList } from '../ui/CharacterList';
 import Pagination from '../ui/Pagination';
 import { useEffect } from 'react';
+import { updateSearchParam } from '../utils/searchParams';
+import './HomePage.css';
 
 export default function HomePage() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -17,18 +19,12 @@ export default function HomePage() {
 
   useEffect(() => {
     if (searchParams.get('page') !== String(page)) {
-      const params = new URLSearchParams(searchParams);
-      params.set('page', String(page));
-
-      setSearchParams(params, { replace: true });
+      setSearchParams(updateSearchParam(searchParams, 'page', String(page)), { replace: true });
     }
   }, [page, searchParams, setSearchParams]);
 
   const handlePageChange = (newPage: number) => {
-    const params = new URLSearchParams(searchParams);
-    params.set('page', String(newPage));
-
-    setSearchParams(params);
+    setSearchParams(updateSearchParam(searchParams, 'page', String(newPage)));
   };
 
   return (
@@ -42,15 +38,24 @@ export default function HomePage() {
       )}
 
       <h2>Character Catalog</h2>
-      {isLoading ? (
-        <p>Loading...</p>
-      ) : error ? (
-        <p>Error: {error}</p>
-      ) : data ? (
-        <CharacterList characters={data.results} />
-      ) : (
-        <p>No characters found.</p>
-      )}
+
+      <div className="catalog-layout">
+        <div className="catalog-list">
+          {isLoading ? (
+            <p>Loading...</p>
+          ) : error ? (
+            <p>Error: {error}</p>
+          ) : data ? (
+            <CharacterList characters={data.results} />
+          ) : (
+            <p>No characters found.</p>
+          )}
+        </div>
+
+        <aside className="catalog-details">
+          <Outlet />
+        </aside>
+      </div>
     </div>
   );
 }

@@ -16,7 +16,7 @@ export default function Pagination({ currentPage, totalPages, onPageChange }: Pa
     }
   };
   return (
-    <div className="pagination">
+    <div>
       <button onClick={handlePrevious} disabled={currentPage === 1}>
         Previous
       </button>

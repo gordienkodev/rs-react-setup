@@ -1,7 +1,7 @@
 import { Route, Routes } from 'react-router';
 import RootLayout from './layouts/RootLayout';
 import HomePage from './pages/HomePage';
-
+import CharacterDetails from './ui/CharacterDetails';
 /**
  * Placeholder starting point.
  *
@@ -14,7 +14,9 @@ export function App() {
   return (
     <Routes>
       <Route path="/" element={<RootLayout />}>
-        <Route index element={<HomePage />} />
+        <Route path="/" element={<HomePage />}>
+          <Route path="characters/:id" element={<CharacterDetails />} />
+        </Route>
       </Route>
     </Routes>
   );
