@@ -1,0 +1,19 @@
+.catalog-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.catalog-list {
+  flex: 1;
+  min-width: 0;
+}
+
+.catalog-details {
+  width: 350px;
+  flex-shrink: 0;
+}
+
+.catalog-details:empty {
+  display: none;
+}
