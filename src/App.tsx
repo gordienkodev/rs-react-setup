@@ -2,6 +2,7 @@ import { Route, Routes } from 'react-router';
 import RootLayout from './layouts/RootLayout';
 import HomePage from './pages/HomePage';
 import CharacterDetails from './ui/CharacterDetails';
+import AboutPage from './pages/AboutPage';
 /**
  * Placeholder starting point.
  *
@@ -14,6 +15,7 @@ export function App() {
   return (
     <Routes>
       <Route path="/" element={<RootLayout />}>
+        <Route path="about" element={<AboutPage />} />
         <Route path="/" element={<HomePage />}>
           <Route path="characters/:id" element={<CharacterDetails />} />
         </Route>
