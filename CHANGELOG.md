@@ -1,1 +1,17 @@
 # Decision log — Character Catalog (Task 2)
+
+## 2026-12-21 — Выбор BrowserRouter
+
+- **Did:** Записан выбор компонента маршрутизации. Код приложения не менялся.
+- **Options considered:** BrowserRouter и createBrowserRouter по читаемости описания маршрутов, BrowserRouter и HashRouter по виду URL. См. docs/router.md → Theory → Browser Router.
+- **Decision & justification:** Выбрал BrowserRouter в декларативном режиме, потому что описание маршрутов через JSX выглядит чище.
+- **Concepts explained:** BrowserRouter относится к декларативному режиму React Router.
+- **TODO:** Причина выбора библиотеки уточнена в следующей записи.
+
+## 2026-12-21 — Выбор библиотеки маршрутизации
+
+- **Did:** Записана причина выбора React Router. Код приложения не менялся.
+- **Options considered:** React Router и TanStack Router. Критерии — сложность изучения, работа с параметрами URL, загрузка данных и совместимость с будущими библиотеками управления состоянием. См. docs/router.md → Getting Started и API Reference.
+- **Decision & justification:** Выбрал React Router, потому что для меня это классический подход.
+- **Concepts explained:** Выбор библиотеки и выбор режима React Router обсуждались отдельно.
+- **TODO:** Выбрать схему URL. Стратегия unit-тестов, охват и структура E2E — Unresolved (not student's call), пока не обсуждались в этой сессии.
