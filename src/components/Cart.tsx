@@ -5,7 +5,7 @@ export function Cart() {
   const cart = useStore((state) => state.cart);
 
   return (
-    <section>
+    <section aria-label="Cart">
       <h2>Cart</h2>
 
       {cart.length === 0 ? (
