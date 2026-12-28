@@ -10,6 +10,7 @@ import { useState } from 'react';
 import { Cart } from './components/Cart';
 import { CartSummary } from './components/CartSummary';
 import { ProductList } from './components/ProductList';
+import { ThemeToggle } from './components/ThemeToggle';
 
 type Page = 'products' | 'cart';
 
@@ -17,10 +18,8 @@ export function App() {
   const [page, setPage] = useState<Page>('products');
   return (
     <main>
-      <h1>Mini-shop — start here</h1>
-
+      <h1>Mini-shop — start here</h1> <ThemeToggle />
       <CartSummary />
-
       <nav>
         <button type="button" onClick={() => setPage('products')}>
           Products
@@ -30,7 +29,6 @@ export function App() {
           Cart
         </button>
       </nav>
-
       {page === 'products' ? <ProductList /> : <Cart />}
     </main>
   );

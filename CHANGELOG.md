@@ -83,3 +83,21 @@
 - **Concepts explained:** При смене экрана CartSummary остаётся смонтированным.
 - **TODO:** Уточнить обоснование выбора навигации. Oxfmt выявил проблему форматирования в src/App.tsx.
 - **Skills used:** /review
+
+## 2026-12-28 — Проверка Feature 5
+
+- **Did:** В jsdom проверены смена темы в Products, переход в Cart, обратное переключение и возврат в Products. Vitest выявил ошибку ThemeProvider is missing в src/App.test.tsx.
+- **Options considered:** Новые варианты не обсуждались. Проверены критерии docs/TASK.md, Feature 5.
+- **Decision & justification:** Разделение Context и Zustand обосновано ранее. Новых решений нет.
+- **Concepts explained:** При отдельном рендере App в тесте провайдер из main.tsx отсутствует.
+- **TODO:** Восстановить тест App. Стратегия тестирования темы и E2E остаётся открытой (Unresolved — not student's call).
+- **Skills used:** /review
+
+## 2026-12-28 — Повторная проверка Feature 5
+
+- **Did:** В App.test.tsx подключён ThemeProvider через wrapper. Vitest прошёл (1/1), TypeScript и форматирование src без ошибок.
+- **Options considered:** Проверено текущее исправление без сравнения альтернатив.
+- **Decision & justification:** Существующее решение о размещении темы в Context сохранено.
+- **Concepts explained:** wrapper передаёт контекст при рендере App в тесте.
+- **TODO:** В Feature 8 проверить само переключение темы. Стратегия тестирования остаётся открытой (Unresolved — not student's call).
+- **Skills used:** /review
