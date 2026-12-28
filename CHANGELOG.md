@@ -65,3 +65,21 @@
 - **Concepts explained:** Выборочные подписки и сохранение ссылок на неизменённые позиции корзины.
 - **TODO:** Два предупреждения no-shadow в productsSlice.ts и CartItem.tsx. Маршрутизация, стратегия юнит-тестов и E2E остаются открытыми (Unresolved — not the student's call).
 - **Skills used:** /state-review
+
+## 2026-12-28 — Проверка Feature 4
+
+- **Did:** В jsdom проверены количество и сумма при добавлении, изменении количества и удалении товаров. В App нет переходов между экранами.
+- **Options considered:** React Router, TanStack Router или переключение экранов без роутера. Критерии — поведение при переходах и объём настройки. Материал — docs/router.md.
+- **Decision & justification:** Unresolved (not student's call) — выбор навигации пока открыт.
+- **Concepts explained:** Сохранение сводки при навигации и восстановление корзины после перезагрузки проверяются отдельно.
+- **TODO:** Проверить сводку при переходе между экранами и обратно. Стратегия юнит-тестов и E2E остаётся открытой (Unresolved — not the student's call).
+- **Skills used:** /review
+
+## 2026-12-28 — Повторная проверка Feature 4
+
+- **Did:** В jsdom проверены переходы Products → Cart → Products → Cart. Сводка сохранила количество и сумму после изменения количества и вернулась к нулю после удаления всех товаров.
+- **Options considered:** React Router, TanStack Router, переключение экранов без роутера. Критерии — поведение при переходах и объём настройки (docs/router.md).
+- **Decision & justification:** В App реализовано переключение через useState без роутера. Обоснование пока не получено.
+- **Concepts explained:** При смене экрана CartSummary остаётся смонтированным.
+- **TODO:** Уточнить обоснование выбора навигации. Oxfmt выявил проблему форматирования в src/App.tsx.
+- **Skills used:** /review
