@@ -6,15 +6,30 @@
  * build it in small, understood steps. Replace this component as you go, and
  * record each decision in CHANGELOG.md.
  */
+import { useState } from 'react';
+import { Cart } from './components/Cart';
+import { CartSummary } from './components/CartSummary';
+import { ProductList } from './components/ProductList';
+import { ThemeToggle } from './components/ThemeToggle';
+
+type Page = 'products' | 'cart';
+
 export function App() {
+  const [page, setPage] = useState<Page>('products');
   return (
     <main>
-      <h1>Mini-shop — start here</h1>
-      <p>
-        Open <code>docs/TASK.md</code> for the requirements, then work through them with your AI
-        assistant as a coach (see <code>AGENTS.md</code>). Log every decision in{' '}
-        <code>CHANGELOG.md</code>.
-      </p>
+      <h1>Mini-shop — start here</h1> <ThemeToggle />
+      <CartSummary />
+      <nav>
+        <button type="button" onClick={() => setPage('products')}>
+          Products
+        </button>
+
+        <button type="button" onClick={() => setPage('cart')}>
+          Cart
+        </button>
+      </nav>
+      {page === 'products' ? <ProductList /> : <Cart />}
     </main>
   );
 }

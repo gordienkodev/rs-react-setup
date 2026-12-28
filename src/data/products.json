@@ -1,0 +1,7 @@
+[
+  { "id": 1, "title": "Saitama's Hero Suit", "price": 1200 },
+  { "id": 2, "title": "Genos' Cybernetic Arms", "price": 850 },
+  { "id": 3, "title": "Mumen Rider's Bicycle", "price": 300 },
+  { "id": 4, "title": "Metal Bat's Weapon", "price": 150 },
+  { "id": 5, "title": "Atomic Samurai's Katana", "price": 750 }
+]
