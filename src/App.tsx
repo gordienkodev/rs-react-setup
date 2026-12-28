@@ -6,6 +6,8 @@
  * build it in small, understood steps. Replace this component as you go, and
  * record each decision in CHANGELOG.md.
  */
+import { Cart } from './components/Cart';
+import { ProductList } from './components/ProductList';
 import { useStore } from './store';
 
 export function App() {
@@ -13,7 +15,9 @@ export function App() {
   return (
     <main>
       <h1>Mini-shop — start here</h1>
-      <p>Products: {products.length}</p>
+      <ProductList />
+      <Cart />
+      <p>Count: {products.length}</p>
     </main>
   );
 }
