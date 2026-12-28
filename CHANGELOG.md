@@ -119,3 +119,21 @@
 - **Concepts explained:** Успешные тесты и выполнение порогов покрытия проверяются отдельно.
 - **TODO:** Проверить поведение корзины в UI и повторно измерить покрытие. Два новых файла тестов пока не отслеживаются Git.
 - **Skills used:** /review
+
+## 2026-12-28 — Проверка Feature 9
+
+- **Did:** На production-сборке в headless Chromium прошёл 1 из 2 тестов. При добавлении счётчик показал 1, но тест ожидал отсутствующий в каталоге Laptop в неоткрытой корзине.
+- **Options considered:** Сверили существующие сценарии с Feature 9 в docs/TASK.md. Материалы по Playwright в docs/README.md.
+- **Decision & justification:** Unresolved (not student's call) — структуру E2E в ходе проверки не выбирали.
+- **Concepts explained:** Сводка и экран корзины отображаются при разных условиях.
+- **TODO:** Исправить проверку добавления, покрыть изменение количества, переходы и переключение темы. Отдельно проверить перезагрузку для Feature 7.
+- **Skills used:** /e2e-review
+
+## 2026-12-28 — Повторная проверка Feature 9
+
+- **Did:** На свежей production-сборке в headless Chromium прошли 5 из 5 тестов без повторов, включая все четыре сценария Feature 9. Oxfmt для e2e прошёл.
+- **Options considered:** Проверены текущие тесты по docs/TASK.md, Feature 9.
+- **Decision & justification:** Unresolved (not student's call) — обоснование структуры E2E при проверке не обсуждали.
+- **Concepts explained:** При тайм-ауте подключения к ::1 для запуска временно задан приоритет IPv4 через NODE_OPTIONS.
+- **TODO:** Включить в коммит изменения shop.spec.ts и новый theme.spec.ts. Проверка перезагрузки относится к Feature 7.
+- **Skills used:** /e2e-review
